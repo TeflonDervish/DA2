@@ -1,0 +1,15 @@
+# Redis CLI. Score = цена билета * 1000 + время перелёта в минутах.
+# Выполнять в redis-cli.
+
+ZADD Sity_redis 15000180 "Париж"
+ZADD Sity_redis 45000600 "Токио"
+ZADD Sity_redis 30000540 "Нью-Йорк"
+ZADD Sity_redis 12000160 "Лондон"
+ZADD Sity_redis 35000420 "Дубаи"
+ZADD Sity_redis 10000150 "Барселона"
+
+# Три самых дешёвых направления (минимальный score).
+ZRANGE Sity_redis 0 2 WITHSCORES
+
+# Три самых дорогих направления (максимальный score).
+ZREVRANGE Sity_redis 0 2 WITHSCORES
